@@ -86,7 +86,17 @@ function openModal(name, prices, card) {
   const playerID = document.getElementById("playerID");
   const gameCard = card || [...document.querySelectorAll(".game-card")].find(item => item.dataset.game === name);
   document.getElementById("modalTitle").textContent = name;
-  document.getElementById("modalLogoFallback").textContent = gameCard?.dataset.icon || name.slice(0, 2).toUpperCase();
+  const modalLogo = document.getElementById("modalLogoFallback");
+  modalLogo.replaceChildren();
+  const cardImage = gameCard?.querySelector(".game-art img");
+  if (cardImage) {
+    const modalImage = document.createElement("img");
+    modalImage.src = cardImage.src;
+    modalImage.alt = "";
+    modalLogo.appendChild(modalImage);
+  } else {
+    modalLogo.textContent = gameCard?.dataset.icon || name.slice(0, 2).toUpperCase();
+  }
   playerID.value = "";
   document.getElementById("orderNote").value = "";
   document.getElementById("extraFields").hidden = !name.includes("Airdrop");
