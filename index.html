@@ -1,210 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cube Games | Official Launch 2026</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Top up Free Fire, eFootball, DLS, PUBG Mobile, Call of Duty Mobile and Blood Strike with clear naira pricing and WhatsApp-assisted ordering at Cube Games.">
+  <title>Cube Games — Game Top-Ups Made Simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body id="home">
+  <div class="announcement"><span class="announcement-dot"></span> GAME TOP-UPS <i>·</i> CLEAR NAIRA PRICES <i>·</i> WHATSAPP SUPPORT</div>
 
-    <header class="site-header">
-        <div id="announcement-bar">
-            <p>🔥 LAUNCH SPECIAL: GET 5% EXTRA DIAMONDS ON ALL TOP-UPS! 💎</p>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Cube Games home">
+        <span class="brand-mark">C</span><span>CUBE<span class="brand-accent">GAMES</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#games">Browse games</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#help">Support</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-button" type="button" onclick="toggleTheme()" aria-label="Switch colour theme" title="Switch theme">◐</button>
+        <button class="cart-button" type="button" onclick="openCart()"><span aria-hidden="true">▣</span> <span class="cart-label">My cart</span><b id="cart-count">0</b></button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="notification-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow glow-a"></div><div class="hero-glow glow-b"></div>
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> YOUR NEXT TOP-UP STARTS HERE</p>
+          <h1>Power up your game.<br><em>Keep the fun going.</em></h1>
+          <p class="hero-lead">Your favourite mobile games, all in one place. Choose a game, pick your package and send your order to our team on WhatsApp.</p>
+          <div class="hero-buttons">
+            <a class="button primary-button" href="#games">Explore games <span>↗</span></a>
+            <a class="button secondary-button" href="https://wa.me/2349151827546" target="_blank" rel="noopener noreferrer">Talk to support</a>
+          </div>
+          <div class="hero-checks"><span>✓ Prices in naira</span><span>✓ Simple ordering</span><span>✓ Human support</span></div>
         </div>
-        <nav class="main-nav" aria-label="Main navigation">
-            <div class="nav-container">
-                <a class="logo" href="#home" aria-label="Cube Games home">CUBE<span>GAMES</span></a>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#gameGrid">Games</a></li>
-                    <li><a href="#testimonials">Reviews</a></li>
-                    <li><a href="#aboutUs">About</a></li>
-                </ul>
-                <div class="top-controls">
-                    <button type="button" class="theme-switch" onclick="toggleTheme()" title="Switch Theme" aria-label="Switch theme">🌓</button>
-                    <button type="button" class="cart-status pulsing-cart" onclick="openCart()" aria-label="Open checkout">
-                        <span aria-hidden="true">🛒</span> <span class="cart-text">CHECKOUT</span> <span id="cart-count" aria-live="polite">0</span>
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <div id="notification-toast" class="toast" role="status" aria-live="polite"></div>
-    <div id="status-bar">
-        <span id="status-dot"></span> 
-        <span id="status-text">SYSTEM STATUS: ALL TOP-UPS ARE CURRENTLY INSTANT ✅</span>
-    </div>
-
-    <a href="https://wa.me/2349151827546" class="floating-wa" target="_blank" rel="noopener noreferrer">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Support">
-        <div class="wa-info">
-            <span>Chat Admin</span>
-            <small id="admin-online-status">● Online</small>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="hero-card">
+            <div class="hero-card-top"><b>CUBE GAMES</b><span><i></i> TOP-UP HUB</span></div>
+            <div class="hero-crystal">✦</div>
+            <div class="hero-card-copy">READY WHEN<br><strong>YOU ARE.</strong></div>
+            <div class="hero-card-bottom"><span>PLAY MORE</span><span>★ ★ ★</span></div>
+          </div>
+          <span class="float-chip chip-a">✦</span><span class="float-chip chip-b">＋</span><span class="float-chip chip-c">C</span>
         </div>
-    </a>
-
-    <section class="hero" aria-labelledby="heroTitle">
-        <div class="header-overlay" aria-hidden="true"></div>
-        <div class="header-content">
-            <div class="badge">🚀 OFFICIAL LAUNCH 2026 🇳🇬</div>
-            <h1 id="heroTitle">CUBE GAMES</h1>
-            <p>Nigeria's Fastest Top-Up Hub is Now LIVE!</p>
-        </div>
+      </div>
     </section>
 
-    <main class="container">
-        <section class="calc-section" aria-labelledby="calculatorTitle">
-            <h2 id="calculatorTitle">💎 Price Calculator</h2>
-            <p class="calc-description">Orders of 2,000 units or more get a 5% discount!</p>
-            <div class="calc-grid">
-                <div class="form-field">
-                    <label for="calcGame">Game</label>
-                    <select id="calcGame" onchange="calculatePrice()">
-                        <option value="16">Free Fire (₦16/💎)</option>
-                        <option value="25">eFootball (₦25/🪙)</option>
-                        <option value="22">PUBG (₦22/UC)</option>
-                        <option value="20">CODM (₦20/CP)</option>
-                        <option value="18">DLS (₦18/💎)</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="calcAmount">Units</label>
-                    <input type="number" id="calcAmount" min="0" step="1" inputmode="numeric" placeholder="Amount (e.g. 500)" oninput="calculatePrice()">
-                </div>
-            </div>
-            <div id="calcResult" role="status" aria-live="polite">Estimated Price: ₦0</div>
-        </section>
+    <section class="trust-row container" aria-label="Store information">
+      <div class="trust-item"><span class="trust-icon">₦</span><span><b>Naira pricing</b><small>See package prices before ordering</small></span></div>
+      <div class="trust-item"><span class="trust-icon">▤</span><span><b>Easy selection</b><small>Choose your game and package</small></span></div>
+      <div class="trust-item"><span class="trust-icon">↗</span><span><b>WhatsApp checkout</b><small>Send order details to our team</small></span></div>
+    </section>
 
-        <div class="search-container">
-            <label class="sr-only" for="gameSearch">Search games</label>
-            <input type="search" id="gameSearch" placeholder="Search for a game..." oninput="filterGames()">
+    <section class="section container games-section" id="games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">THE GAME ZONE</p><h2 id="games-title">What are we topping up?</h2><p class="section-subtitle">Choose a game to see available packages and listed prices.</p></div>
+        <span class="game-total"><b>06</b> GAMES</span>
+      </div>
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span><label class="sr-only" for="gameSearch">Search games</label>
+        <input id="gameSearch" type="search" placeholder="Search your game..." autocomplete="off" oninput="filterGames()">
+        <small>SEARCH</small>
+      </div>
+
+      <div class="game-grid">
+        <button class="game-card" type="button" data-game="Free Fire" data-icon="🔥" onclick="openModal('Free Fire', ['100 Diamonds - ₦1,600', '210 Diamonds - ₦3,200', '530 Diamonds - ₦7,800', 'Weekly Membership - ₦2,800', 'Level Up Pass - ₦1,500', 'Airdrop Request - Price confirmed on WhatsApp'], this)">
+          <span class="game-art art-ff"><b>FF</b><i></i></span><span class="game-copy"><b>Free Fire</b><small>Diamonds &amp; memberships</small></span><span class="card-arrow">↗</span>
+        </button>
+        <button class="game-card" type="button" data-game="eFootball" data-icon="⚽" onclick="openModal('eFootball', ['137 Coins - ₦2,100', '315 Coins - ₦4,800', '578 Coins - ₦8,400', '788 Coins - ₦11,500', '1092 Coins - ₦16,000', '2237 Coins - ₦32,000', '3413 Coins - ₦46,500', '5985 Coins - ₦76,500'], this)">
+          <span class="game-art art-ef"><b>eF</b><i></i></span><span class="game-copy"><b>eFootball</b><small>Coins &amp; game currency</small></span><span class="card-arrow">↗</span>
+        </button>
+        <button class="game-card" type="button" data-game="DLS 26" data-icon="🏆" onclick="openModal('DLS 26', ['90 Diamonds - ₦4,400', '900 Coins - ₦4,400', 'Season Pass - ₦9,900', '1750 Coins - ₦10,450', '400 Diamonds - ₦16,500', '3000 Coins - ₦18,150', 'Premium Season Pass - ₦22,000', '5000 Coins - ₦22,000', '910 Diamonds - ₦33,000', '2700 Diamonds - ₦77,000', '9000 Coins - ₦85,000', '6000 Diamonds - ₦150,000'], this)">
+          <span class="game-art art-dls"><b>DLS</b><i></i></span><span class="game-copy"><b>DLS 26</b><small>Coins, diamonds &amp; passes</small></span><span class="card-arrow">↗</span>
+        </button>
+        <button class="game-card" type="button" data-game="CODM" data-icon="🎯" onclick="openModal('CODM', ['30 CP - ₦660', '80 CP - ₦1,650', '420 CP - ₦8,250', '880 CP - ₦16,500', '2400 CP - ₦41,250', '5000 CP - ₦82,500', '10800 CP - ₦160,000', 'Battle Pass - ₦7,400', 'Battle Pass Bundle - ₦18,150'], this)">
+          <span class="game-art art-cod"><b>COD</b><i></i></span><span class="game-copy"><b>Call of Duty: Mobile</b><small>CP &amp; Battle Pass</small></span><span class="card-arrow">↗</span>
+        </button>
+        <button class="game-card" type="button" data-game="PUBG Mobile" data-icon="🪖" onclick="openModal('PUBG Mobile', ['60 UC - ₦2,145', '300 + 25 UC - ₦9,075', '600 + 60 UC - ₦17,600', '1,500 + 300 UC - ₦42,350', '3,000 + 850 UC - ₦85,250', '6,000 + 2,100 UC - ₦85,650'], this)">
+          <span class="game-art art-pubg"><b>PUBG</b><i></i></span><span class="game-copy"><b>PUBG Mobile</b><small>UC packages</small></span><span class="card-arrow">↗</span>
+        </button>
+        <button class="game-card" type="button" data-game="Blood Strike" data-icon="⚡" onclick="openModal('Blood Strike', ['100 Gold - ₦1,500', '500 Gold - ₦6,800', 'Strike Pass - ₦5,200'], this)">
+          <span class="game-art art-bs"><b>BS</b><i></i></span><span class="game-copy"><b>Blood Strike</b><small>Gold &amp; Strike Pass</small></span><span class="card-arrow">↗</span>
+        </button>
+      </div>
+      <p id="noGamesMessage" class="empty-search" hidden>No games match that search. Try another title.</p>
+    </section>
+
+    <section class="section container how-section" id="how" aria-labelledby="how-title">
+      <div class="section-heading"><div><p class="section-kicker">THREE SIMPLE STEPS</p><h2 id="how-title">From selection to submission.</h2><p class="section-subtitle">Your order details are prepared for our team on WhatsApp.</p></div></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-no">01</span><span class="step-symbol">▦</span><h3>Choose a game</h3><p>Open your game and select the package you want.</p></article>
+        <article class="step-card"><span class="step-no">02</span><span class="step-symbol">◎</span><h3>Enter your Player ID</h3><p>Double-check your in-game ID before adding the item to your cart.</p></article>
+        <article class="step-card"><span class="step-no">03</span><span class="step-symbol">↗</span><h3>Send your order</h3><p>Review the transfer details, then send your order to support on WhatsApp.</p></article>
+      </div>
+      <p class="process-note"><span>i</span> Orders are reviewed manually. Your top-up is not confirmed until our team verifies payment and replies to you.</p>
+    </section>
+
+    <section class="section container history-section" aria-labelledby="history-title">
+      <div class="section-heading compact-heading"><div><p class="section-kicker">ON THIS DEVICE</p><h2 id="history-title">Recent order requests</h2></div><span class="local-tag">LOCAL HISTORY</span></div>
+      <div id="historyList" class="history-list"><p class="history-empty">No recent order requests on this device.</p></div>
+      <p class="history-note">This list is saved only in this browser. It is not a live order tracker and does not sync across devices.</p>
+    </section>
+
+    <section class="section container help-section" id="help">
+      <div class="help-card">
+        <div><p class="section-kicker">NEED A HAND?</p><h2>Not sure which option to choose?</h2><p>Message Cube Games before placing your order. We can help you check the package and the Player ID details you need.</p><a class="button primary-button" href="https://wa.me/2349151827546" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span>↗</span></a></div>
+        <div class="help-mark" aria-hidden="true">?<i>✦</i></div>
+      </div>
+    </section>
+  </main>
+
+  <a class="floating-wa" href="https://wa.me/2349151827546" target="_blank" rel="noopener noreferrer" aria-label="Chat with Cube Games support on WhatsApp"><span class="wa-icon">◉</span><span><b>Need help?</b><small>Chat with us</small></span></a>
+
+  <div id="cartOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" onclick="if(event.target === this) closeCart()">
+    <div class="cart-content">
+      <div class="modal-top"><span class="modal-kicker">YOUR SELECTION</span><button class="close-icon" type="button" onclick="closeCart()" aria-label="Close cart">×</button></div>
+      <h2 id="cartTitle">Your cart</h2>
+      <div id="cartItemsList" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
+      <div class="payment-panel">
+        <div class="payment-title"><span>₦</span><div><b>Bank transfer</b><small>Choose where you made your transfer</small></div></div>
+        <label class="sr-only" for="paymentMethod">Payment method</label>
+        <select id="paymentMethod" onchange="updatePaymentInfo()"><option value="opay">OPay</option><option value="palmpay">PalmPay</option></select>
+        <div class="payment-details">
+          <div><span>Bank</span><b id="bankName">OPay</b></div>
+          <div><span>Account name</span><b>UDOM SAMUEL C.</b></div>
+          <div><span>Account number</span><b id="bankAcct">9050916159</b></div>
         </div>
+        <button class="copy-account" type="button" onclick="copyCurrentBank()">Copy account number</button>
+      </div>
+      <label class="confirm-check" for="termsAgree"><input type="checkbox" id="termsAgree"><span>I have checked my Player ID and made the transfer. I understand that the team must verify payment before the order is confirmed.</span></label>
+      <button class="checkout-button" type="button" onclick="processPayment()">Continue to WhatsApp <span>↗</span></button>
+      <p class="checkout-note">Never share your game password, bank PIN or one-time password.</p>
+    </div>
+  </div>
 
-        <div class="game-grid" id="gameGrid">
-            <button type="button" class="game-card" data-game="Free Fire" onclick="openModal('Free Fire', ['100 Diamonds - ₦1,600', '210 Diamonds - ₦3,200', '530 Diamonds - ₦7,800', 'Weekly Membership - ₦2,800', 'Level Up Pass - ₦1,500', 'Free Fire Airdrop - ₦0'], this)">
-                <img src="assets/games/free-fire.png" class="game-icon-img" alt="Free Fire logo" width="70" height="70">
-                <span class="game-name">Free Fire</span>
-            </button>
-            <button type="button" class="game-card" data-game="eFootball" onclick="openModal('eFootball', ['137 Coins - ₦2,100', '315 Coins - ₦4,800', '578 Coins - ₦8,400', '788 Coins - ₦11,500', '1092 Coins - ₦16,000', '2237 Coins - ₦32,000', '3413 Coins - ₦46,500', '5985 Coins - ₦76,500'], this)">
-                <img src="assets/games/efootball.jpg" class="game-icon-img" alt="eFootball logo" width="70" height="70">
-                <span class="game-name">eFootball</span>
-            </button>
-            <button type="button" class="game-card" data-game="DLS 26" onclick="openModal('DLS 26', ['90 Diamonds - ₦4,400', '900 Coins - ₦4,400', 'Season pass - ₦9,900', '1750 coins - ₦10,450', '400 Diamonds - ₦16,500', '3000 Coins - ₦18,150', 'Premium Season Pass - ₦22,000', '5000 Coins - ₦22,000', '910 Diamonds - ₦33,000', '2700 Diamonds - ₦77,000', '9000 Coins - ₦85,000', '6000 Diamonds - ₦150,000'], this)">
-                <img src="assets/games/dls-26.jpg" class="game-icon-img" alt="DLS 26 logo" width="70" height="70">
-                <span class="game-name">DLS 26</span>
-            </button>
-            <button type="button" class="game-card" data-game="CODM" onclick="openModal('CODM', ['30 CP - ₦660', '80 CP - ₦1,650', '420 CP - ₦8,250', '880 CP - ₦16,500', '2400 CP -₦41,250', '5000 CP - ₦82,500', '10800 CP - ₦160,000', 'Battle Pass - ₦7,400', 'Battle Pass Bundle - ₦18,150'], this)">
-                <img src="assets/games/codm.jpg" class="game-icon-img" alt="Call of Duty Mobile logo" width="70" height="70">
-                <span class="game-name">CODM</span>
-            </button>
-            <button type="button" class="game-card" data-game="PUBG Mobile" onclick="openModal('PUBG Mobile', ['60 UC - ₦2,145', '300 + 25 UC - ₦9,075', '600 + 60 UC - ₦17,600', '1,500 + 300 - ₦42,350', '3,000 + 850 UC - ₦85,250', '6,000 + 2,100 UC - ₦85,650'], this)">
-                <img src="assets/games/pubg-mobile.jpg" class="game-icon-img" alt="PUBG Mobile logo" width="70" height="70">
-                <span class="game-name">PUBG</span>
-            </button>
-            <button type="button" class="game-card" data-game="Blood Strike" onclick="openModal('Blood Strike', ['100 Gold - ₦1,500', '500 Gold - ₦6,800', 'Strike Pass - ₦5,200'], this)">
-                <img src="assets/games/blood-strike.jpg" class="game-icon-img" alt="Blood Strike logo" width="70" height="70">
-                <span class="game-name">Blood Strike</span>
-            </button>
-        </div>
+  <dialog id="priceModal" class="game-modal" aria-labelledby="modalTitle">
+    <div class="modal-top"><span class="modal-kicker">SELECT A PACKAGE</span><button class="close-icon" type="button" onclick="closeModal()" aria-label="Close package selector">×</button></div>
+    <div class="modal-game-heading"><span id="modalLogoFallback" class="modal-game-icon"></span><div><p class="modal-kicker">AVAILABLE TOP-UPS</p><h2 id="modalTitle"></h2></div></div>
+    <div class="form-field"><label for="playerID">Your Player ID</label><input id="playerID" type="text" placeholder="Enter your in-game Player ID" autocomplete="off" required aria-describedby="playerIDHint playerIDError" oninput="clearPlayerIDError()"><small id="playerIDHint">Find this in your game profile. Check it carefully before continuing.</small><p id="playerIDError" class="form-error" role="alert" hidden>Please enter your Player ID first.</p></div>
+    <div id="extraFields" class="extra-fields" hidden><div class="form-field"><label for="orderNote">Airdrop request</label><input id="orderNote" type="text" placeholder="Tell us the airdrop price or request"></div></div>
+    <div id="priceOptions" class="price-options" role="group" aria-label="Available top-up packages"></div>
+    <button class="cancel-button" type="button" onclick="closeModal()">Cancel</button>
+  </dialog>
 
-        <section class="testimonials" id="testimonials">
-            <h2 style="text-align: center; margin-bottom: 30px;">What Gamers Say</h2>
-            <div class="testimonial-grid">
-                <div class="t-card"><p>"Fastest top-up in Nigeria. Got my diamonds in 2 mins!"</p><b>- Segun A.</b></div>
-                <div class="t-card"><p>"Trusted and reliable. Udom Samuel is the real deal."</p><b>- Chidi_Gamer</b></div>
-                <div class="t-card"><p>"Rates are much better than other hubs. 5 stars!"</p><b>- Bella_Gaming</b></div>
-            </div>
-        </section>
+  <div id="legalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle" aria-hidden="true" onclick="if(event.target === this) closeLegal()">
+    <div class="legal-content"><div class="modal-top"><span class="modal-kicker">CUBE GAMES</span><button class="close-icon" type="button" onclick="closeLegal()" aria-label="Close information">×</button></div><h2 id="legalTitle"></h2><div id="legalBody" class="legal-body"></div><button class="cancel-button" type="button" onclick="closeLegal()">Close</button></div>
+  </div>
 
-        <section class="about-section" id="aboutUs">
-            <h2>Welcome to Cube Games</h2>
-            <p>Founded by <b>Udom Samuel C.</b>, we provide the best Naira rates for mobile gaming assets. Instant delivery, 24/7 support.</p>
-        </section>
-
-        <div class="history-section"><h2>Your Recent Orders</h2><div id="historyList"></div></div>
-
-        <div class="admin-panel" style="margin-top: 50px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
-            <button onclick="accessAdmin()" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:12px;">Admin Dashboard (Private)</button>
-            <div id="adminContent" style="display:none; margin-top:20px;">
-                <div style="background:var(--secondary-neon); padding:15px; border-radius:15px; text-align:center; color:white; margin-bottom:15px;">
-                    <p style="margin:0; opacity:0.8;">Total Revenue (Approved)</p>
-                    <h2 id="totalEarnings" style="margin:5px 0;">₦0</h2>
-                </div>
-                <div id="adminOrderList"></div>
-                <button onclick="logoutAdmin()" class="close-btn" style="width:100%; margin-top:10px; background:var(--error-red); border:none; height:40px; border-radius:10px; color:white;">Logout</button>
-            </div>
-        </div>
-    </main>
-
-    <div id="cartOverlay" class="cart-modal"><div class="cart-content">
-        <h2>Your Cart</h2>
-        <div id="cartItemsList"></div>
-        
-        <div style="background:rgba(128,128,128,0.1); padding:15px; border-radius:12px; margin:15px 0;">
-            <p style="margin-bottom:10px; font-weight:bold; font-size:13px;">Choose Payment Method:</p>
-            <select id="paymentMethod" onchange="updatePaymentInfo()" style="margin-bottom:10px;">
-                <option value="opay">OPay (9050916159)</option>
-                <option value="palmpay">PalmPay (9151827546)</option>
-            </select>
-            <div id="paymentDisplay" style="font-size: 13px; text-align: left; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
-                <b>Bank:</b> <span id="bankName">OPay</span><br>
-                <b>Name:</b> UDOM SAMUEL C.<br>
-                <b>Account:</b> <span id="bankAcct">9050916159</span>
-            </div>
-            <button onclick="copyCurrentBank()" style="background:var(--primary-neon); border:none; padding:8px 15px; border-radius:8px; font-size:11px; font-weight:bold; cursor:pointer; color:black; margin-top:10px; width:100%;">COPY ACCOUNT NUMBER</button>
-        </div>
-
-        <div style="font-size:11px; margin-bottom:15px; display:flex; gap:8px; text-align:left;">
-            <input type="checkbox" id="termsAgree" style="width:18px; height:18px;"> 
-            <label for="termsAgree">I confirm my Game ID is correct and I have made the payment.</label>
-        </div>
-        <button class="checkout-btn" onclick="processPayment()">SEND PROOF ON WHATSAPP</button>
-        <button class="close-btn" onclick="closeCart()" style="width:100%; margin-top:10px; height:45px; border:none; border-radius:10px; background:#333; color:white;">Back</button>
-    </div></div>
-
-    <dialog id="priceModal" class="game-modal modal-content" aria-labelledby="modalTitle">
-        <div class="modal-header">
-            <img id="modalGameIcon" class="modal-game-icon" alt="" width="64" height="64" hidden>
-            <span id="modalLogoFallback" class="modal-logo-fallback" aria-hidden="true" hidden></span>
-            <div>
-                <p class="modal-eyebrow">Choose your top-up</p>
-                <h2 id="modalTitle"></h2>
-            </div>
-        </div>
-        <div class="modal-fields">
-            <div class="form-field">
-                <label for="playerID">Player ID</label>
-                <input type="text" id="playerID" placeholder="Enter Player ID" autocomplete="off" required aria-describedby="playerIDHint playerIDError" oninput="clearPlayerIDError()">
-                <p id="playerIDHint" class="form-hint">Use the ID from your game profile.</p>
-                <p id="playerIDError" class="form-error" role="alert" hidden>Enter Player ID before selecting a top-up.</p>
-            </div>
-            <div id="extraFields" style="display:none;">
-                <div class="form-field">
-                    <label for="orderNote">Order note</label>
-                    <input type="text" id="orderNote" placeholder="Airdrop Price or Specific Request">
-                </div>
-            </div>
-        </div>
-        <div id="priceOptions" class="price-options" role="group" aria-label="Top-up options"></div>
-        <button type="button" class="close-btn" onclick="closeModal()">Cancel</button>
-    </dialog>
-
-    <div id="legalModal" class="modal"><div class="modal-content">
-        <h2 id="legalTitle"></h2>
-        <div id="legalBody" style="font-size:13px; color:var(--text-dim); line-height: 1.5; white-space: pre-line;"></div>
-        <button class="close-btn" onclick="closeLegal()" style="width:100%; margin-top:15px; height:40px; border:none; border-radius:10px; background:var(--primary-neon); color:black; font-weight:bold;">Close</button>
-    </div></div>
-
-    <footer>
-        <div class="footer-links">
-            <a href="javascript:void(0)" onclick="openLegal('terms')">Terms of Service</a> | 
-            <a href="javascript:void(0)" onclick="openLegal('privacy')">Privacy Policy</a>
-        </div>
-        <p>© 2026 Cube Games. All Rights Reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <footer class="footer">
+    <div class="footer-main container">
+      <a class="brand" href="#home"><span class="brand-mark">C</span><span>CUBE<span class="brand-accent">GAMES</span></span></a>
+      <p>Game top-ups made simple.</p><a href="https://wa.me/2349151827546" target="_blank" rel="noopener noreferrer">WhatsApp support ↗</a>
+    </div>
+    <div class="footer-bottom container"><span>© <span id="currentYear">2026</span> Cube Games. All rights reserved.</span><span class="footer-links"><a href="#" onclick="openLegal('terms'); return false;">Terms</a><a href="#" onclick="openLegal('privacy'); return false;">Privacy</a></span></div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
