@@ -216,3 +216,15 @@ button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparen
 .trust-row{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-item{padding:8px 4px}.trust-icon{border-color:rgba(38,190,255,.32);color:#3bd8ff;background:rgba(13,126,255,.13)}
 @media(max-width:900px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);min-height:460px}.hero-showcase{min-height:330px}.showcase-cube{width:88px;height:88px}}
 @media(max-width:680px){.hero{min-height:0}.hero-inner{grid-template-columns:1fr;gap:6px;min-height:0;padding-top:43px;padding-bottom:34px}.hero h1{font-size:clamp(42px,10vw,59px)}.hero-lead{max-width:560px}.hero-showcase{display:block;min-height:270px;margin:2px -8px 0}.showcase-freefire{top:5%;left:8%;width:43%;height:64%}.showcase-football{top:2%;right:8%;width:42%;height:61%}.showcase-pubg{right:4%;bottom:2%;width:41%;height:48%}.showcase-blood{left:7%;bottom:0;width:42%;height:45%}.showcase-cube{top:34%;left:39%;width:76px;height:76px;border-radius:17px}.showcase-caption{right:3%;bottom:-2px}.showcase-caption b{font-size:25px}.showcase-caption span{font-size:11px}.hero-checks{margin-top:18px}.trust-row{grid-template-columns:1fr;gap:8px}}
+
+/* Package selection and direct checkout actions */
+.price-option.selected{border-color:var(--blue-bright);background:rgba(78,140,255,.13);box-shadow:inset 0 0 0 1px var(--blue-bright)}
+.price-option.selected:after{content:"✓";color:var(--blue-bright)}
+.package-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:9px;margin-top:2px}
+.package-actions button{min-height:45px;padding:9px 12px;border-radius:10px;font-size:11px;font-weight:800}
+.add-cart-action{border:1px solid var(--line);color:var(--text);background:var(--bg-soft)}
+.add-cart-action:hover{border-color:var(--blue)}
+.direct-checkout-action{border:0;color:#fff;background:var(--blue)}
+.direct-checkout-action:hover{background:#3978ed}
+.direct-checkout-action span{margin-left:5px}
+@media(max-width:390px){.package-actions{grid-template-columns:1fr}.price-options{grid-template-columns:1fr}}
