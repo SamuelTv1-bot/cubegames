@@ -1,4 +1,5 @@
 let cart = [];
+let selectedPackage = null;
 const WHATSAPP_NUMBER = "2349151827546";
 const paymentDetails = {
   opay: { bank: "OPay", acct: "9050916159" },
@@ -102,6 +103,8 @@ function openModal(name, prices, card) {
   document.getElementById("extraFields").hidden = !name.includes("Airdrop");
   clearPlayerIDError();
 
+  selectedPackage = null;
+  document.getElementById("packageActions").hidden = true;
   const list = document.getElementById("priceOptions");
   list.replaceChildren();
   prices.forEach(price => {
@@ -109,25 +112,56 @@ function openModal(name, prices, card) {
     option.type = "button";
     option.className = "price-option";
     option.textContent = price;
+    option.setAttribute("aria-pressed", "false");
     option.addEventListener("click", () => {
-      const id = playerID.value.trim();
-      if (!id) {
-        document.getElementById("playerIDError").hidden = false;
-        playerID.setAttribute("aria-invalid", "true");
-        playerID.focus();
-        return;
-      }
-      const note = document.getElementById("extraFields").hidden ? "" : document.getElementById("orderNote").value.trim();
-      cart.push({ game: name, price, id, note });
-      updateCartCount();
-      closeModal();
-      showToast("Added to your cart.");
+      selectedPackage = price;
+      list.querySelectorAll(".price-option").forEach(button => {
+        const selected = button === option;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      document.getElementById("packageActions").hidden = false;
     });
     list.appendChild(option);
   });
 
   if (!modal.open) modal.showModal();
   window.setTimeout(() => playerID.focus(), 0);
+}
+
+function addSelectedToCart() {
+  const item = getSelectedOrderItem();
+  if (!item) return;
+  cart.push(item);
+  updateCartCount();
+  closeModal();
+  showToast("Added to your cart. You can keep shopping.");
+}
+
+function proceedWithSelectedPackage() {
+  const item = getSelectedOrderItem();
+  if (!item) return;
+  cart.push(item);
+  updateCartCount();
+  closeModal();
+  openCart();
+}
+
+function getSelectedOrderItem() {
+  const playerID = document.getElementById("playerID");
+  const id = playerID.value.trim();
+  if (!id) {
+    document.getElementById("playerIDError").hidden = false;
+    playerID.setAttribute("aria-invalid", "true");
+    playerID.focus();
+    return null;
+  }
+  if (!selectedPackage) {
+    showToast("Please choose a package first.");
+    return null;
+  }
+  const note = document.getElementById("extraFields").hidden ? "" : document.getElementById("orderNote").value.trim();
+  return { game: document.getElementById("modalTitle").textContent, price: selectedPackage, id, note };
 }
 
 function closeModal() {
