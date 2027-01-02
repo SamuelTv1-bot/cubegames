@@ -1,5 +1,6 @@
 let cart = [];
 let selectedPackage = null;
+let checkoutItems = null;
 const WHATSAPP_NUMBER = "2349151827546";
 const paymentDetails = {
   opay: { bank: "OPay", acct: "9050916159" },
@@ -141,8 +142,7 @@ function addSelectedToCart() {
 function proceedWithSelectedPackage() {
   const item = getSelectedOrderItem();
   if (!item) return;
-  cart.push(item);
-  updateCartCount();
+  checkoutItems = [item];
   closeModal();
   openCart();
 }
@@ -182,7 +182,8 @@ function openCart() {
 function renderCart() {
   const list = document.getElementById("cartItemsList");
   list.replaceChildren();
-  if (!cart.length) {
+  const items = checkoutItems || cart;
+  if (!items.length) {
     const empty = document.createElement("p");
     empty.className = "cart-empty";
     empty.textContent = "Your cart is empty. Choose a game package to get started.";
@@ -190,7 +191,7 @@ function renderCart() {
     return;
   }
 
-  cart.forEach((item, index) => {
+  items.forEach((item, index) => {
     const row = document.createElement("div");
     row.className = "cart-item";
     const copy = document.createElement("div");
@@ -217,9 +218,10 @@ function renderCart() {
 }
 
 function removeFromCart(index) {
-  if (index < 0 || index >= cart.length) return;
-  cart.splice(index, 1);
-  updateCartCount();
+  const items = checkoutItems || cart;
+  if (index < 0 || index >= items.length) return;
+  items.splice(index, 1);
+  if (!checkoutItems) updateCartCount();
   renderCart();
 }
 
@@ -228,10 +230,12 @@ function closeCart() {
   overlay.setAttribute("aria-hidden", "true");
   overlay.style.display = "none";
   document.body.classList.remove("overlay-open");
+  checkoutItems = null;
 }
 
 function processPayment() {
-  if (!cart.length) {
+  const orderItems = checkoutItems || cart;
+  if (!orderItems.length) {
     showToast("Your cart is empty. Choose a package first.");
     return;
   }
@@ -248,7 +252,7 @@ function processPayment() {
     return;
   }
 
-  const orderLines = cart.map((item, index) => {
+  const orderLines = orderItems.map((item, index) => {
     const note = item.note ? "\n   Note: " + item.note : "";
     return (index + 1) + ". " + item.game + " — " + item.price + "\n   Player ID: " + item.id + note;
   });
@@ -268,7 +272,7 @@ function processPayment() {
   if (whatsappWindow) whatsappWindow.opener = null;
 
   const history = readOrderHistory();
-  cart.forEach(item => history.unshift({
+  orderItems.forEach(item => history.unshift({
     game: item.game,
     price: item.price,
     date: new Date().toISOString(),
@@ -276,8 +280,10 @@ function processPayment() {
   }));
   writeOrderHistory(history);
 
-  cart = [];
-  updateCartCount();
+  if (!checkoutItems) {
+    cart = [];
+    updateCartCount();
+  }
   confirmation.checked = false;
   closeCart();
   displayHistory();
