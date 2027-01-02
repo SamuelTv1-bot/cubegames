@@ -103,7 +103,7 @@
       <div class="section-heading"><div><p class="section-kicker">THREE SIMPLE STEPS</p><h2 id="how-title">From selection to submission.</h2><p class="section-subtitle">Your order details are prepared for our team on WhatsApp.</p></div></div>
       <div class="steps-grid">
         <article class="step-card"><span class="step-no">01</span><span class="step-symbol">▦</span><h3>Choose a game</h3><p>Open your game and select the package you want.</p></article>
-        <article class="step-card"><span class="step-no">02</span><span class="step-symbol">◎</span><h3>Enter your Player ID</h3><p>Double-check your in-game ID before adding the item to your cart.</p></article>
+        <article class="step-card"><span class="step-no">02</span><span class="step-symbol">◎</span><h3>Enter your Player ID</h3><p>Enter your Player ID, choose a package, then add it to your cart or go straight to payment.</p></article>
         <article class="step-card"><span class="step-no">03</span><span class="step-symbol">↗</span><h3>Send your order</h3><p>Review the transfer details, then send your order to support on WhatsApp.</p></article>
       </div>
       <p class="process-note"><span>i</span> Orders are reviewed manually. Your top-up is not confirmed until our team verifies payment and replies to you.</p>
@@ -153,6 +153,7 @@
     <div class="form-field"><label for="playerID">Your Player ID</label><input id="playerID" type="text" placeholder="Enter your in-game Player ID" autocomplete="off" required aria-describedby="playerIDHint playerIDError" oninput="clearPlayerIDError()"><small id="playerIDHint">Find this in your game profile. Check it carefully before continuing.</small><p id="playerIDError" class="form-error" role="alert" hidden>Please enter your Player ID first.</p></div>
     <div id="extraFields" class="extra-fields" hidden><div class="form-field"><label for="orderNote">Airdrop request</label><input id="orderNote" type="text" placeholder="Tell us the airdrop price or request"></div></div>
     <div id="priceOptions" class="price-options" role="group" aria-label="Available top-up packages"></div>
+    <div id="packageActions" class="package-actions" hidden><button class="add-cart-action" type="button" onclick="addSelectedToCart()">＋ Add to Cart</button><button class="direct-checkout-action" type="button" onclick="proceedWithSelectedPackage()">Proceed to Payment <span>→</span></button></div>
     <button class="cancel-button" type="button" onclick="closeModal()">Cancel</button>
   </dialog>
 
